@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#0A1220">
+<meta name="color-scheme" content="dark">
+<title>دفتر</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دفتر">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="listView" class="view">
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="icon-192.png" alt="" width="34" height="34">
+      <h1>دفتر</h1>
+    </div>
+    <button id="newBtn" class="btn primary" type="button">
+      <span class="plus" aria-hidden="true">+</span> ملاحظة
+    </button>
+  </header>
+
+  <div class="searchwrap">
+    <input id="search" type="search" inputmode="search" placeholder="دوّر في الملاحظات" autocomplete="off" aria-label="بحث في الملاحظات">
+  </div>
+
+  <main id="list" class="notes" aria-live="polite"></main>
+
+  <footer class="footbar">
+    <span id="count" class="count"></span>
+    <div class="foot-actions">
+      <button id="exportBtn" class="btn ghost small" type="button">تصدير نسخة</button>
+      <button id="importBtn" class="btn ghost small" type="button">استيراد</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+  </footer>
+</section>
+
+<section id="editView" class="view hidden">
+  <header class="topbar editbar">
+    <button id="backBtn" class="btn ghost" type="button">
+      <span class="arrow" aria-hidden="true">›</span> رجوع
+    </button>
+    <span id="saveState" class="savestate">اتحفظ</span>
+    <div class="edit-actions">
+      <button id="pasteBtn" class="btn ghost small" type="button">لصق</button>
+      <button id="copyBtn" class="btn ghost small" type="button">نسخ</button>
+      <button id="deleteBtn" class="btn danger small" type="button">حذف</button>
+    </div>
+  </header>
+  <textarea id="editor" placeholder="اكتب أو الصق الكلام هنا…" spellcheck="false" autocapitalize="sentences" autocomplete="off"></textarea>
+</section>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <p id="modalText" class="sheet-text"></p>
+    <div class="sheet-actions">
+      <button id="modalCancel" class="btn ghost" type="button">لا</button>
+      <button id="modalOk" class="btn primary" type="button">أيوه</button>
+    </div>
+  </div>
+</div>
+
+<div id="pasteModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <p class="sheet-text">الصق الكلام هنا وبعدين دوس «تمام».</p>
+    <textarea id="pasteArea" class="paste-area" placeholder="…" spellcheck="false"></textarea>
+    <div class="sheet-actions">
+      <button id="pasteCancel" class="btn ghost" type="button">إلغاء</button>
+      <button id="pasteOk" class="btn primary" type="button">تمام</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
